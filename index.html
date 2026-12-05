@@ -95,14 +95,23 @@ h2{font-size:clamp(30px,3.6vw,42px);font-weight:800}
 .chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:18px}
 .pj{background:var(--bg);border:1px solid var(--line);border-radius:10px;overflow:hidden;display:flex;flex-direction:column}
-.pj .gal{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;background:var(--sand);aspect-ratio:16/9}
+.gw{position:relative}
+.pj .gal{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;background:var(--sand);aspect-ratio:16/9;scrollbar-width:none}
+.pj .gal::-webkit-scrollbar{display:none}
+.gw .nv{position:absolute;top:50%;transform:translateY(-50%);width:36px;height:36px;border-radius:50%;border:0;background:rgba(255,255,255,.92);color:#1a1a1a;font-size:20px;line-height:1;cursor:pointer;box-shadow:0 1px 4px rgba(0,0,0,.25)}
+.gw .nv.p{left:8px}.gw .nv.n{right:8px}
+.gw .ct{position:absolute;right:8px;bottom:8px;background:rgba(20,20,20,.72);color:#fff;font-size:12px;padding:2px 8px;border-radius:10px}
+.gw .nv:focus-visible{outline:3px solid #1a1a1a;outline-offset:2px}
 .pj .gal img{flex:0 0 100%;width:100%;height:100%;object-fit:cover;scroll-snap-align:start}
 .pj .gal img.fit{object-fit:contain;background:#fff}
 .pj .gal img{cursor:zoom-in}
 #lb{position:fixed;inset:0;z-index:50;background:rgba(8,9,11,.9);display:none;place-items:center;padding:20px;cursor:zoom-out}
 #lb.on{display:grid}
+#lb .lp,#lb .ln{position:absolute;top:50%;transform:translateY(-50%);width:48px;height:48px;border-radius:50%;border:0;background:#fff;color:#111;font-size:28px;cursor:pointer}
+#lb .lp{left:12px}#lb .ln{right:12px}
+#lb .lc{position:absolute;bottom:14px;left:50%;transform:translateX(-50%);color:#fff;font-size:14px}
 #lb img{max-width:calc(100vw - 40px);max-height:calc(100vh - 40px);object-fit:contain;border-radius:6px;background:#fff}
-#lb button{position:absolute;top:12px;right:12px;width:44px;height:44px;border-radius:50%;border:0;background:#fff;color:#111;font-size:22px;cursor:pointer}
+#lb .x{position:absolute;top:12px;right:12px;width:44px;height:44px;border-radius:50%;border:0;background:#fff;color:#111;font-size:22px;cursor:pointer}
 .pj .gal.n{display:grid;place-items:center;aspect-ratio:auto;min-height:0;padding:0}
 .pj .body{padding:18px 20px 20px;display:flex;flex-direction:column;gap:8px;flex:1}
 .pj .meta{display:flex;justify-content:space-between;gap:10px;font-size:13px;color:var(--mute)}
@@ -258,7 +267,7 @@ footer{padding:22px max(5vw,16px);font-size:13px;color:var(--mute);text-align:ce
   <div><small>WhatsApp (UAE)</small><a href="https://wa.me/971506170199">+971 50 617 0199</a></div>
  </div>
 </div></section>
-<div id="lb" role="dialog" aria-modal="true" aria-label="Enlarged image"><img alt=""><button type="button" aria-label="Close">×</button></div>
+<div id="lb" role="dialog" aria-modal="true" aria-label="Enlarged image"><img alt=""><button class="x" type="button" aria-label="Close">×</button><button class="lp" type="button" aria-label="Previous image">‹</button><button class="ln" type="button" aria-label="Next image">›</button><span class="lc"></span></div>
 <footer>© 2026 Aubin Cyiza · Architect &amp; BIM Coordinator</footer>
 
 <script>
@@ -267,28 +276,30 @@ const P=[
  {y:"2026 – present",t:"Hospitality",n:"Rua Al Madinah – Superblock 5",loc:"Al Madinah, Saudi Arabia",c:"Rua Al Madinah Holding (a PIF company)",r:"Architect, Architectural & BIM Coordinator",
   d:"Ten internationally branded 4- and 5-star hotels east of Al Masjid an Nabawi, in three clusters: Marriott (JW Marriott, Marriott, Le Méridien, Four Points), Accor (Fairmont, Swissôtel, Novotel) and Hyatt (Grand Hyatt, Hyatt Regency, Hyatt Place). Towers of 11 to 21 storeys deliver about 4,700 rooms and 120 residences within the 1.5 million m² Vision 2030 masterplan.",
   s:["Review of architectural shop drawings for IFC compliance and coordination with structural, MEP, interior design and specialist packages","Review of RFIs and technical queries — identifying IFC discrepancies and coordinating their resolution and closure","Coordination of architectural interfaces with structural, MEP, BIM, procurement and specialist subcontractors before submission and construction","Detailed design of the hotel mock-up model, review of fit-out subcontractors, and on-site coordination and supervision of the mock-up fit-out","Support for technical meetings, material coordination and site queries"],st:"Construction",img:["rua-2","rua-1","rua-clusters","rua-3"]},
- {y:"2025",t:"Rail & transport",n:"High Speed Rail – Dubai Section",loc:"UAE",c:"Etihad Rail",r:"CAD & BIM Technician",d:"High-speed passenger rail corridor connecting Abu Dhabi and Dubai.",s:["Tender-stage BIM models"],st:"Tender"},
+ {y:"2025",t:"Rail & transport",n:"High Speed Rail – Dubai Section",loc:"UAE",c:"Etihad Rail",r:"CAD & BIM Technician",d:"High-speed passenger rail corridor connecting Abu Dhabi and Dubai.",s:["Tender-stage BIM models"],st:"Tender",img:["hsr-2", "hsr-3", "hsr-1"]},
  {y:"2024 – 2025",t:"Master planning",n:"Tilal Sweihan Festival Site Master Plan",loc:"Al Ain, UAE",c:"Al Ain Municipality",r:"Architect, Master Planning & Design",
   d:"A 5 × 4 km desert motorsport and leisure destination around a 3 km drag strip, planned for 5,000 visitors on peak weekends — with a falconry-inspired grandstand, farm plots and family attractions phased to 2040.",
   s:["Concept master planning of the festival site","Architectural design and detailing"],st:"Concept to detailed design",img:["tilal-2","tilal-3","tilal-1"]},
  {y:"2024",t:"Rail & transport",n:"AlUla Experiential Tramway",loc:"AlUla, Saudi Arabia",c:"Royal Commission for AlUla",r:"Architect",
   d:"A 22.4 km catenary-free tram with 17 stations linking AlUla's heritage districts and the UNESCO site of Hegra — billed as the world's longest battery-powered tramway.",
   s:["Sustainability and LEED certification guidelines (Platinum, Gold, Silver)"],st:"Tender",img:["alula-2","alula-1"]},
- {y:"2024",t:"Rail & transport",n:"Dubai Metro Blue Line – Depot",loc:"Dubai, UAE",c:"Roads and Transport Authority (RTA)",r:"Architect, Sustainability",d:"Main depot for maintaining and operating the line's driverless trains.",s:["LEED certification guidelines (Platinum, Gold, Silver)"],st:"Tender"},
- {y:"2024",t:"Public & leisure",n:"Masfout Observation Deck",loc:"Ajman, UAE",c:"Emirates Council for Rural Development",r:"Architect",d:"Two-level observation deck on a former marble quarry, budget AED 25–30 million.",s:["Architectural design"],st:"Tender"},
- {y:"2024",t:"Infrastructure",n:"Trojena Lake Perimeter, NEOM",loc:"Tabuk, Saudi Arabia",c:"NEOM",r:"Architect, BIM Modeller",d:"2.8 km artificial freshwater lake in the Tabuk mountains, venue for the 2029 Asian Winter Games.",s:["BIM modelling in Revit","Drawing production in AutoCAD"],st:"Detailed design"},
- {y:"2024",t:"Infrastructure",n:"NEOM Precast Yard",loc:"Saudi Arabia",c:"NEOM",r:"Architect, BIM Coordinator",d:"Prefabrication yard with seven functional areas supplying building components across NEOM.",s:["Clash detection across ARC, STR and MEP models","Site analysis and architectural detailing"],st:"Tender"},
+ {y:"2024",t:"Rail & transport",n:"Dubai Metro Blue Line – Depot",loc:"Dubai, UAE",c:"Roads and Transport Authority (RTA)",r:"Architect, Sustainability",d:"Main depot for maintaining and operating the line's driverless trains.",s:["LEED certification guidelines (Platinum, Gold, Silver)"],st:"Tender",img:["metro-2", "metro-3", "metro-1"]},
+ {y:"2024",t:"Public & leisure",n:"Masfout Observation Deck",loc:"Ajman, UAE",c:"Emirates Council for Rural Development",r:"Architect",d:"Two-level observation deck on a former marble quarry, budget AED 25–30 million.",s:["Architectural design"],st:"Tender",img:["masfout-2", "masfout-3", "masfout-1"]},
+ {y:"2024",t:"Infrastructure",n:"Trojena Lake Perimeter, NEOM",loc:"Tabuk, Saudi Arabia",c:"NEOM",r:"Architect, BIM Modeller",d:"2.8 km artificial freshwater lake in the Tabuk mountains, venue for the 2029 Asian Winter Games.",s:["BIM modelling in Revit","Drawing production in AutoCAD"],st:"Detailed design",img:["trojena-1", "trojena-2", "trojena-3"]},
+ {y:"2024",t:"Infrastructure",n:"NEOM Precast Yard",loc:"Saudi Arabia",c:"NEOM",r:"Architect, BIM Coordinator",d:"Prefabrication yard with seven functional areas supplying building components across NEOM.",s:["Clash detection across ARC, STR and MEP models","Site analysis and architectural detailing"],st:"Tender",img:["precast-1", "precast-2", "precast-3"]},
  {y:"2023",t:"Infrastructure",n:"Mid Island Parkway, Phase 1B",loc:"Abu Dhabi, UAE",c:"Dogus–Gulf Contractors CJV",r:"Architect",d:"Parkway linking Saadiyat Island to Zayed City; Phase 1B includes a tunnel with a service block at each end.",s:["Modelling and detailing of the two service blocks","Architectural BOQ"],st:"Tender"},
- {y:"2023",t:"Public & leisure",n:"ADAFSA Al Ain Branch Refurbishment",loc:"Al Ain, UAE",c:"Abu Dhabi Agriculture and Food Safety Authority",r:"Architect",d:"Refurbishment of the administration building — interiors, layout, façade and landscape — to Abu Dhabi building codes.",s:["As-built drawings","Concept design and 3D model","Façade and detailed architectural design","Presentation graphics"],st:"Tender and detailed design"},
- {y:"2023",t:"Mixed-use",n:"Khalifa City Neighbourhood",loc:"Abu Dhabi, UAE",c:"Quwat Al Astoura",r:"Architect",d:"Mixed-use neighbourhood of 21 buildings with retail at ground and mezzanine levels and 8 apartments per typical floor.",s:["Concept design","3D project modelling","Feasibility study"],st:"Tender"}
+ {y:"2023",t:"Public & leisure",n:"ADAFSA Al Ain Branch Refurbishment",loc:"Al Ain, UAE",c:"Abu Dhabi Agriculture and Food Safety Authority",r:"Architect",d:"Refurbishment of the administration building — interiors, layout, façade and landscape — to Abu Dhabi building codes.",s:["As-built drawings","Concept design and 3D model","Façade and detailed architectural design","Presentation graphics"],st:"Tender and detailed design",img:["adafsa-2", "adafsa-1", "adafsa-3"]},
+ {y:"2023",t:"Mixed-use",n:"Khalifa City Neighbourhood",loc:"Abu Dhabi, UAE",c:"Quwat Al Astoura",r:"Architect",d:"Mixed-use neighbourhood of 21 buildings with retail at ground and mezzanine levels and 8 apartments per typical floor.",s:["Concept design","3D project modelling","Feasibility study"],st:"Tender",img:["khalifa-2","khalifa-3","khalifa-1"]},
 ];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const FIT=new Set(["rua-clusters","alula-1","tilal-1","tilal-2","tilal-3","adafsa-3","masfout-1","hsr-1","trojena-3"]);
+const ALT={"rua-clusters":"Superblock 5 aerial view showing the three hotel clusters and their brands"};
 const tags=["All",...new Set(P.map(p=>p.t))];
 const chips=document.getElementById("chips"),grid=document.getElementById("grid"),count=document.getElementById("count");
 let cur="All";
 chips.innerHTML=tags.map(t=>`<button class="chip" type="button" aria-pressed="${t==="All"}" data-t="${esc(t)}">${esc(t)}</button>`).join("");
 const card=(p,i)=>`<article class="pj">
- ${p.img?`<div class="gal" tabindex="0" aria-label="${esc(p.n)} images — scroll sideways">${p.img.map(f=>`<img loading="lazy" src="img/${f}.jpg" alt="${esc(f==="rua-clusters"?"Superblock 5 aerial view showing the three hotel clusters and their brands":p.n+" drawing or render")}"${f==="rua-clusters"?' class="fit"':""}>`).join("")}</div>`:""}
+ ${p.img?`<div class="gw"><div class="gal" tabindex="0" aria-label="${esc(p.n)} images">${p.img.map((f,k)=>`<img loading="lazy" src="img/${f}.jpg" alt="${esc(ALT[f]||p.n+" — image "+(k+1)+" of "+p.img.length)}"${FIT.has(f)?' class="fit"':""}>`).join("")}</div>${p.img.length>1?`<button class="nv p" type="button" aria-label="Previous image">‹</button><button class="nv n" type="button" aria-label="Next image">›</button><span class="ct">1 / ${p.img.length}</span>`:""}</div>`:""}
  <div class="body">
   <div class="meta"><span class="tag">${esc(p.t)}</span><span>${esc(p.y)}</span></div>
   <h3>${esc(p.n)}</h3>
@@ -296,16 +307,26 @@ const card=(p,i)=>`<article class="pj">
   <p class="role" style="color:var(--ink);font-weight:600;margin:0">${esc(p.r)}</p>
   <p>${esc(p.d)}</p>
   <ul>${p.s.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>
-  <div class="stage">Stage: ${esc(p.st)}${p.img&&p.img.length>1?" · swipe images →":""}</div>
+  <div class="stage">Stage: ${esc(p.st)}${p.img&&p.img.length>1?" · "+p.img.length+" images":""}</div>
  </div></article>`;
 function render(){const L=P.filter(p=>cur==="All"||p.t===cur);grid.innerHTML=L.map(card).join("");count.textContent=L.length;}
 chips.addEventListener("click",e=>{const b=e.target.closest(".chip");if(!b)return;cur=b.dataset.t;
  chips.querySelectorAll(".chip").forEach(c=>c.setAttribute("aria-pressed",c===b));render();});
 render();
-const lb=document.getElementById("lb"),lbi=lb.querySelector("img");
-grid.addEventListener("click",e=>{const im=e.target.closest(".gal img");if(!im)return;lbi.src=im.src;lbi.alt=im.alt;lb.classList.add("on");lb.querySelector("button").focus();});
-lb.addEventListener("click",()=>lb.classList.remove("on"));
-document.addEventListener("keydown",e=>{if(e.key==="Escape")lb.classList.remove("on");});
+const lb=document.getElementById("lb"),lbi=lb.querySelector("img"),lbc=lb.querySelector(".lc");
+let set=[],at=0;
+const show=()=>{lbi.src=set[at].src;lbi.alt=set[at].alt;lbc.textContent=set.length>1?(at+1)+" / "+set.length:"";lb.querySelectorAll(".lp,.ln").forEach(b=>b.hidden=set.length<2);};
+const step=d=>{if(!set.length)return;at=(at+d+set.length)%set.length;show();};
+const idx=g=>Math.round(g.scrollLeft/Math.max(1,g.clientWidth));
+const go=(g,d)=>{const n=g.children.length,k=(idx(g)+d+n)%n;g.scrollTo({left:k*g.clientWidth,behavior:"smooth"});};
+grid.addEventListener("click",e=>{
+ const nv=e.target.closest(".nv");if(nv){go(nv.parentElement.querySelector(".gal"),nv.classList.contains("n")?1:-1);return;}
+ const im=e.target.closest(".gal img");if(!im)return;
+ set=[...im.parentElement.children];at=set.indexOf(im);show();lb.classList.add("on");lb.querySelector(".x").focus();});
+grid.addEventListener("scroll",e=>{const g=e.target;if(!g.classList||!g.classList.contains("gal"))return;const c=g.parentElement.querySelector(".ct");if(c)c.textContent=(idx(g)+1)+" / "+g.children.length;},true);
+grid.addEventListener("keydown",e=>{const g=e.target.closest&&e.target.closest(".gal");if(!g)return;if(e.key==="ArrowRight"){e.preventDefault();go(g,1)}if(e.key==="ArrowLeft"){e.preventDefault();go(g,-1)}});
+lb.addEventListener("click",e=>{if(e.target.closest(".lp")){step(-1);return}if(e.target.closest(".ln")){step(1);return}if(e.target===lbi)return;lb.classList.remove("on");});
+document.addEventListener("keydown",e=>{if(!lb.classList.contains("on"))return;if(e.key==="Escape")lb.classList.remove("on");if(e.key==="ArrowRight")step(1);if(e.key==="ArrowLeft")step(-1);});
 const io=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){en.target.classList.add("in");io.unobserve(en.target)}}),{threshold:.1});
 document.querySelectorAll(".reveal").forEach(el=>io.observe(el));
 }
